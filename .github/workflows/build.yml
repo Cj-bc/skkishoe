@@ -6,6 +6,9 @@ name: Go
 on:
   push:
     branches: [ "main" ]
+permissions:
+  contents: read
+
 jobs:
   build:
     strategy:
@@ -13,12 +16,13 @@ jobs:
         os: [ ubuntu-latest, windows-latest ]
     runs-on: ${{ matrix.os }}
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7.0.1
 
     - name: Set up Go
-      uses: actions/setup-go@v4
+      uses: actions/setup-go@v7.1.0
       with:
-        go-version: '1.21.3'
+        # Go 1.21 is no longer supported. go.mod only sets the minimum version.
+        go-version: stable
 
     - name: Build
       run: go build -o skkishoe -v
@@ -27,7 +31,7 @@ jobs:
       run: go test -v
       
     - name: Upload executable
-      uses: actions/upload-artifact@v4.0.0
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: skkishoe-${{ matrix.os }}
         path: skkishoe
